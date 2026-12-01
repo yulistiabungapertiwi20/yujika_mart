@@ -1,0 +1,263 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f5;
+    color: #26352c;
+}
+
+.kasir-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.kasir-sidebar {
+    width: 250px;
+    background: #174d36;
+    color: white;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.kasir-logo {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 10px 12px 30px;
+    letter-spacing: 1px;
+}
+
+.kasir-logo span {
+    color: #b9e5a5;
+}
+
+.kasir-logo small {
+    display: block;
+    font-size: 10px;
+    color: #b9cfc1;
+    margin-top: 8px;
+    letter-spacing: 2px;
+}
+
+.kasir-menu-title {
+    color: #a9c8b6;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 17px 12px 10px;
+    letter-spacing: 1px;
+}
+
+.kasir-menu a,
+.kasir-menu-disabled {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: #d9e9df;
+    font-size: 14px;
+}
+
+.kasir-menu a:hover,
+.kasir-menu a.active {
+    background: #2a6b4b;
+    color: white;
+}
+
+.kasir-menu-disabled {
+    color: #91aa9a;
+}
+
+.kasir-logout {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.kasir-logout button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #a83e3e;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* MAIN */
+
+.kasir-main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+}
+
+.kasir-topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.kasir-topbar h3 {
+    color: #174d36;
+    font-size: 18px;
+}
+
+.kasir-user {
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kasir-user strong {
+    display: block;
+    color: #174d36;
+}
+
+.kasir-user span {
+    color: #888;
+}
+
+.kasir-content {
+    padding: 30px;
+}
+
+/* WELCOME */
+
+.kasir-welcome {
+    margin-bottom: 25px;
+}
+
+.kasir-welcome h2 {
+    color: #174d36;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.kasir-welcome p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* CARDS */
+
+.kasir-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kasir-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid #238052;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.kasir-card p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.kasir-card h2 {
+    color: #174d36;
+    font-size: 28px;
+}
+
+.kasir-card small {
+    display: block;
+    color: #999;
+    margin-top: 8px;
+}
+
+/* PANEL */
+
+.kasir-panel {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    margin-bottom: 25px;
+}
+
+.kasir-panel h3 {
+    color: #174d36;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.kasir-empty {
+    padding: 30px;
+    text-align: center;
+    color: #999;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.kasir-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kasir-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.kasir-table th,
+.kasir-table td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+}
+
+.kasir-table th {
+    color: #174d36;
+    background: #f3f7f4;
+}
+
+@media (max-width: 650px) {
+    .kasir-sidebar {
+        width: 190px;
+    }
+
+    .kasir-main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+
+    .kasir-content {
+        padding: 18px;
+    }
+
+    .kasir-topbar {
+        padding: 0 15px;
+    }
+
+    .kasir-stats {
+        grid-template-columns: 1fr;
+    }
+}
