@@ -15,6 +15,7 @@
 
     <form action="{{ route('admin.produk.update', $produk->id) }}"
           method="POST" enctype="multipart/form-data">
+
         @csrf
         @method('PUT')
 
@@ -22,14 +23,18 @@
             <label>Kode Barang</label>
             <input type="text" name="kode_produk"
                    value="{{ old('kode_produk', $produk->kode_produk) }}" required>
-            @error('kode_produk') <small class="field-error">{{ $message }}</small> @enderror
+            @error('kode_produk')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
             <label>Nama Barang</label>
             <input type="text" name="nama_produk"
                    value="{{ old('nama_produk', $produk->nama_produk) }}" required>
-            @error('nama_produk') <small class="field-error">{{ $message }}</small> @enderror
+            @error('nama_produk')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
@@ -43,7 +48,9 @@
                     </option>
                 @endforeach
             </select>
-            @error('kategori_id') <small class="field-error">{{ $message }}</small> @enderror
+            @error('kategori_id')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
@@ -57,37 +64,46 @@
                     </option>
                 @endforeach
             </select>
-            @error('supplier_id') <small class="field-error">{{ $message }}</small> @enderror
+            @error('supplier_id')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
             <label>Satuan</label>
             <input type="text" name="satuan"
                    value="{{ old('satuan', $produk->satuan) }}" required>
-            @error('satuan') <small class="field-error">{{ $message }}</small> @enderror
+            @error('satuan')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
             <label>Harga Beli (Rp)</label>
             <input type="number" name="harga_beli" min="0" step="0.01"
                    value="{{ old('harga_beli', $produk->harga_beli) }}" required>
-            @error('harga_beli') <small class="field-error">{{ $message }}</small> @enderror
+            @error('harga_beli')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
             <label>Harga Jual (Rp)</label>
             <input type="number" name="harga_jual" min="0" step="0.01"
                    value="{{ old('harga_jual', $produk->harga_jual) }}" required>
-            @error('harga_jual') <small class="field-error">{{ $message }}</small> @enderror
+            @error('harga_jual')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
+        {{-- INFORMASI STOK SAAT INI --}}
         <div class="form-group-admin">
-            <label>Stok</label>
-            <input type="number" name="stok" min="0"
-                   value="{{ old('stok', $produk->stok) }}" required>
-            @error('stok') <small class="field-error">{{ $message }}</small> @enderror
+            <label>Stok Saat Ini</label>
+            <input type="text"
+                   value="{{ number_format($produk->stok) }} {{ $produk->satuan }}"
+                   disabled>
             <small class="field-help">
-                Untuk sementara stok dapat diperbarui di sini. Nantinya perubahan stok rutin dicatat melalui menu Stok Masuk dan Stok Keluar.
+                Stok hanya dapat berubah melalui Stok Masuk, Stok Keluar, dan transaksi Penjualan.
             </small>
         </div>
 
@@ -95,7 +111,9 @@
             <label>Stok Minimum</label>
             <input type="number" name="stok_minimum" min="0"
                    value="{{ old('stok_minimum', $produk->stok_minimum) }}" required>
-            @error('stok_minimum') <small class="field-error">{{ $message }}</small> @enderror
+            @error('stok_minimum')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-group-admin">
@@ -116,15 +134,24 @@
             <label>Ganti Foto Barang</label>
             <input type="file" name="foto"
                    accept="image/jpeg,image/png,image/webp">
+
             <small class="field-help">
                 Kosongkan jika tidak ingin mengganti foto. Maksimal 2 MB.
             </small>
-            @error('foto') <small class="field-error">{{ $message }}</small> @enderror
+
+            @error('foto')
+                <small class="field-error">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="form-actions">
-            <a href="{{ route('admin.produk.index') }}" class="btn-cancel">Kembali</a>
-            <button type="submit" class="btn-save">Simpan Perubahan</button>
+            <a href="{{ route('admin.produk.index') }}" class="btn-cancel">
+                Kembali
+            </a>
+
+            <button type="submit" class="btn-save">
+                Simpan Perubahan
+            </button>
         </div>
 
     </form>

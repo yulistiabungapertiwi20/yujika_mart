@@ -30,12 +30,21 @@
 
             <div class="kasir-menu-title">TRANSAKSI</div>
 
-            <span class="kasir-menu-disabled">▣ &nbsp; Penjualan</span>
-            <span class="kasir-menu-disabled">▤ &nbsp; Riwayat Transaksi</span>
+           <a href="{{ route('kasir.penjualan.create') }}"
+   class="{{ request()->routeIs('kasir.penjualan.*') ? 'active' : '' }}">
+    ▣ &nbsp; Penjualan
+</a>
 
+<a href="{{ route('kasir.penjualan.riwayat') }}"
+   class="{{ request()->routeIs('kasir.penjualan.riwayat') ? 'active' : '' }}">
+    ▤ &nbsp; Riwayat Transaksi
+</a>
             <div class="kasir-menu-title">INFORMASI</div>
 
-            <span class="kasir-menu-disabled">▦ &nbsp; Stok Barang</span>
+          <a href="{{ route('kasir.stok.index') }}"
+   class="{{ request()->routeIs('kasir.stok.*') ? 'active' : '' }}">
+    ▦ &nbsp; Stok Barang
+</a>
 
         </nav>
 

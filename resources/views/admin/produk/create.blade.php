@@ -84,13 +84,6 @@
         </div>
 
         <div class="form-group-admin">
-            <label>Stok Awal</label>
-            <input type="number" name="stok" min="0"
-                   value="{{ old('stok', 0) }}" required>
-            @error('stok') <small class="field-error">{{ $message }}</small> @enderror
-        </div>
-
-        <div class="form-group-admin">
             <label>Stok Minimum</label>
             <input type="number" name="stok_minimum" min="0"
                    value="{{ old('stok_minimum', 5) }}" required>
@@ -99,14 +92,24 @@
 
         <div class="form-group-admin">
             <label>Foto Barang</label>
-            <input type="file" name="foto" accept="image/jpeg,image/png,image/webp">
-            <small class="field-help">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+            <input type="file" name="foto"
+                   accept="image/jpeg,image/png,image/webp">
+
+            <small class="field-help">
+                Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+            </small>
+
             @error('foto') <small class="field-error">{{ $message }}</small> @enderror
         </div>
 
         <div class="form-actions">
-            <a href="{{ route('admin.produk.index') }}" class="btn-cancel">Kembali</a>
-            <button type="submit" class="btn-save">Simpan Barang</button>
+            <a href="{{ route('admin.produk.index') }}" class="btn-cancel">
+                Kembali
+            </a>
+
+            <button type="submit" class="btn-save">
+                Simpan Barang
+            </button>
         </div>
 
     </form>

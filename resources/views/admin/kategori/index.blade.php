@@ -67,7 +67,8 @@
                     <tr>
                         <td>{{ $kategori->firstItem() + $index }}</td>
                         <td>{{ $item->nama_kategori }}</td>
-                        <td>{{ $item->deskripsi ?: '-' }}</td>
+                        <td class="col-wrap">{{ $item->deskripsi ?: '-' }}</td>
+
                         <td>{{ $item->created_at->format('d-m-Y') }}</td>
 
                         <td>

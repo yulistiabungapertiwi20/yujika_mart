@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -229,7 +228,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('login.process') }}" method="POST">
+            <form action="{{ route('login.process') }}" method="POST" autocomplete="off">
                 @csrf
 
                 <div class="form-group">
@@ -241,6 +240,7 @@
                         name="email"
                         placeholder="Masukkan email Anda"
                         value="{{ old('email') }}"
+                        autocomplete="off"
                         required
                         autofocus
                     >
@@ -255,6 +255,7 @@
                             id="password"
                             name="password"
                             placeholder="Masukkan password Anda"
+                            autocomplete="new-password"
                             required
                         >
 

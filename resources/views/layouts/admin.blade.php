@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -39,24 +38,62 @@
    class="{{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}">
     ▤ &nbsp; Kategori Barang
 </a>
-            <a href="{{ route('admin.produk.index') }}"
+           
+<a href="{{ route('admin.produk.index') }}"
    class="{{ request()->routeIs('admin.produk.*') ? 'active' : '' }}">
-    ▣ &nbsp; Data Barang
+
+    <span>📦 &nbsp; Data Barang</span>
+
+    @php
+        $jumlahStokMenipis = \App\Models\Produk::whereColumn(
+            'stok',
+            '<=',
+            'stok_minimum'
+        )->count();
+    @endphp
+
+    @if ($jumlahStokMenipis > 0)
+        <span class="badge-stok-sidebar">
+            {{ $jumlahStokMenipis }}
+        </span>
+    @endif
+
 </a>
+
            <a href="{{ route('admin.supplier.index') }}"
    class="{{ request()->routeIs('admin.supplier.*') ? 'active' : '' }}">
-    ▣ &nbsp; Data Barang
+    ▣ &nbsp; Data Supplier
 </a>
 
             <div class="menu-title">Transaksi</div>
 
-            <span class="menu-disabled">＋ &nbsp; Barang Masuk</span>
-            <span class="menu-disabled">− &nbsp; Barang Keluar</span>
-            <span class="menu-disabled">▣ &nbsp; Penjualan</span>
+            <a href="{{ route('admin.stok-masuk.index') }}"
+   class="{{ request()->routeIs('admin.stok-masuk.*') ? 'active' : '' }}">
+   ＋ &nbsp; Stok Masuk
+</a>
+            
+<a href="{{ route('admin.stok-keluar.index') }}"
+   class="{{ request()->routeIs('admin.stok-keluar.*') ? 'active' : '' }}">
+    − &nbsp; Stok Keluar
+</a>
+            
+<div class="menu-title">Laporan</div>
 
-            <div class="menu-title">Laporan</div>
+<a href="{{ route('admin.laporan-penjualan.index') }}"
+   class="{{ request()->routeIs('admin.laporan-penjualan.*') ? 'active' : '' }}">
+    ▤ &nbsp; Laporan Penjualan
+</a>
 
-            <span class="menu-disabled">▤ &nbsp; Laporan</span>
+<a href="{{ route('admin.laporan-pembelian.index') }}"
+   class="{{ request()->routeIs('admin.laporan-pembelian.*') ? 'active' : '' }}">
+    ▣ &nbsp; Laporan Pembelian
+</a>
+
+<a href="{{ route('admin.laporan-stok.index') }}"
+   class="{{ request()->routeIs('admin.laporan-stok.*') ? 'active' : '' }}">
+    ▥ &nbsp; Laporan Persediaan
+</a>
+
 
         </nav>
 

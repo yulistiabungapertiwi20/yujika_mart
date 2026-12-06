@@ -27,7 +27,7 @@ class ProdukController extends Controller
                 });
             })
             ->latest()
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
 
         return view('admin.produk.index', compact('produk', 'keyword'));
@@ -53,7 +53,6 @@ class ProdukController extends Controller
             'satuan' => ['required', 'string', 'max:30'],
             'harga_beli' => ['required', 'numeric', 'min:0'],
             'harga_jual' => ['required', 'numeric', 'min:0'],
-            'stok' => ['required', 'integer', 'min:0'],
             'stok_minimum' => ['required', 'integer', 'min:0'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
@@ -66,20 +65,23 @@ class ProdukController extends Controller
             'satuan.required' => 'Satuan wajib diisi.',
             'harga_beli.required' => 'Harga beli wajib diisi.',
             'harga_jual.required' => 'Harga jual wajib diisi.',
-            'stok.required' => 'Stok wajib diisi.',
             'stok_minimum.required' => 'Stok minimum wajib diisi.',
             'foto.image' => 'File harus berupa gambar.',
             'foto.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
 
+        // Setiap produk baru dimulai dengan stok 0
+        $validated['stok'] = 0;
+
         if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')->store('produk', 'public');
+            $validated['foto'] = $request->file('foto')
+                ->store('produk', 'public');
         }
 
         Produk::create($validated);
 
         return redirect()->route('admin.produk.index')
-            ->with('success', 'Produk berhasil ditambahkan.');
+            ->with('success', 'Produk berhasil ditambahkan. Silakan catat stok awal melalui menu Stok Masuk.');
     }
 
     // Form edit produk
@@ -111,7 +113,6 @@ class ProdukController extends Controller
             'satuan' => ['required', 'string', 'max:30'],
             'harga_beli' => ['required', 'numeric', 'min:0'],
             'harga_jual' => ['required', 'numeric', 'min:0'],
-            'stok' => ['required', 'integer', 'min:0'],
             'stok_minimum' => ['required', 'integer', 'min:0'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
@@ -124,6 +125,8 @@ class ProdukController extends Controller
             $validated['foto'] = $request->file('foto')->store('produk', 'public');
         }
 
+        // Stok tidak ikut diperbarui.
+        // Nilai stok lama tetap dipertahankan.
         $produk->update($validated);
 
         return redirect()->route('admin.produk.index')
