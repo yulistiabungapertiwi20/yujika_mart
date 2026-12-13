@@ -6,17 +6,23 @@
 
     <title>@yield('title') | YUJIKA MART</title>
 
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=3">
 </head>
 <body>
 
 <div class="wrapper">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <!-- OVERLAY GELAP UNTUK HP -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="tutupSidebar()"></div>
 
-        <div class="logo">
-            YUJIKA <span>MART</span>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="adminSidebar">
+
+        <div class="sidebar-header">
+            <div class="logo">
+                YUJIKA <span>MART</span>
+            </div>
+            <button type="button" class="btn-close-sidebar" onclick="tutupSidebar()">✕</button>
         </div>
 
         <div class="menu-title">Menu Utama</div>
@@ -31,69 +37,69 @@
             <div class="menu-title">Master Data</div>
 
             <a href="{{ route('admin.pengguna.index') }}"
-   class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
-    ♙ &nbsp; Data Pengguna
-</a>
+               class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
+                ♙ &nbsp; Data Pengguna
+            </a>
+
             <a href="{{ route('admin.kategori.index') }}"
-   class="{{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}">
-    ▤ &nbsp; Kategori Barang
-</a>
+               class="{{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}">
+                ▤ &nbsp; Kategori Barang
+            </a>
            
-<a href="{{ route('admin.produk.index') }}"
-   class="{{ request()->routeIs('admin.produk.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.produk.index') }}"
+               class="{{ request()->routeIs('admin.produk.*') ? 'active' : '' }}">
 
-    <span>📦 &nbsp; Data Barang</span>
+                <span>📦 &nbsp; Data Barang</span>
 
-    @php
-        $jumlahStokMenipis = \App\Models\Produk::whereColumn(
-            'stok',
-            '<=',
-            'stok_minimum'
-        )->count();
-    @endphp
+                @php
+                    $jumlahStokMenipis = \App\Models\Produk::whereColumn(
+                        'stok',
+                        '<=',
+                        'stok_minimum'
+                    )->count();
+                @endphp
 
-    @if ($jumlahStokMenipis > 0)
-        <span class="badge-stok-sidebar">
-            {{ $jumlahStokMenipis }}
-        </span>
-    @endif
+                @if ($jumlahStokMenipis > 0)
+                    <span class="badge-stok-sidebar">
+                        {{ $jumlahStokMenipis }}
+                    </span>
+                @endif
 
-</a>
+            </a>
 
-           <a href="{{ route('admin.supplier.index') }}"
-   class="{{ request()->routeIs('admin.supplier.*') ? 'active' : '' }}">
-    ▣ &nbsp; Data Supplier
-</a>
+            <a href="{{ route('admin.supplier.index') }}"
+               class="{{ request()->routeIs('admin.supplier.*') ? 'active' : '' }}">
+                ▣ &nbsp; Data Supplier
+            </a>
 
             <div class="menu-title">Transaksi</div>
 
             <a href="{{ route('admin.stok-masuk.index') }}"
-   class="{{ request()->routeIs('admin.stok-masuk.*') ? 'active' : '' }}">
-   ＋ &nbsp; Stok Masuk
-</a>
+               class="{{ request()->routeIs('admin.stok-masuk.*') ? 'active' : '' }}">
+               ＋ &nbsp; Stok Masuk
+            </a>
             
-<a href="{{ route('admin.stok-keluar.index') }}"
-   class="{{ request()->routeIs('admin.stok-keluar.*') ? 'active' : '' }}">
-    − &nbsp; Stok Keluar
-</a>
+            <a href="{{ route('admin.stok-keluar.index') }}"
+               class="{{ request()->routeIs('admin.stok-keluar.*') ? 'active' : '' }}">
+                − &nbsp; Stok Keluar
+            </a>
             
-<div class="menu-title">Laporan</div>
+            <div class="menu-title">Laporan</div>
 
-<a href="{{ route('admin.laporan-penjualan.index') }}"
-   class="{{ request()->routeIs('admin.laporan-penjualan.*') ? 'active' : '' }}">
-    ▤ &nbsp; Laporan Penjualan
-</a>
+            <a href="{{ route('admin.laporan-penjualan.index') }}"
+               class="{{ request()->routeIs('admin.laporan-penjualan.*') ? 'active' : '' }}">
+                ▤ &nbsp; Laporan Penjualan
+            </a>
 
-<a href="{{ route('admin.laporan-pembelian.index') }}"
-   class="{{ request()->routeIs('admin.laporan-pembelian.*') ? 'active' : '' }}">
-    ▣ &nbsp; Laporan Pembelian
-</a>
+            <a href="{{ route('admin.laporan-pembelian.index') }}"
+               class="{{ request()->routeIs('admin.laporan-pembelian.*') ? 'active' : '' }}">
+                ▣ &nbsp; Laporan Pembelian
+            </a>
 
-<a href="{{ route('admin.laporan-stok.index') }}"
-   class="{{ request()->routeIs('admin.laporan-stok.*') ? 'active' : '' }}">
-    ▥ &nbsp; Laporan Persediaan
-</a>
-
+            <a href="{{ route('admin.laporan-stok.index') }}"
+               class="{{ request()->routeIs('admin.laporan-stok.*') ? 'active' : '' }}">
+                ▥ &nbsp; Laporan Persediaan
+            </a>
 
         </nav>
 
@@ -112,7 +118,12 @@
 
         <header class="topbar">
 
-            <h3>@yield('page-title')</h3>
+            <div class="topbar-left">
+                <button type="button" class="btn-toggle-sidebar" onclick="bukaSidebar()" aria-label="Buka Menu">
+                    ☰
+                </button>
+                <h3>@yield('page-title')</h3>
+            </div>
 
             <div class="user-info">
                 <strong>{{ Auth::user()->name }}</strong>
@@ -128,6 +139,18 @@
     </main>
 
 </div>
+
+<script>
+    function bukaSidebar() {
+        document.getElementById('adminSidebar').classList.add('open');
+        document.getElementById('sidebarOverlay').classList.add('show');
+    }
+
+    function tutupSidebar() {
+        document.getElementById('adminSidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+    }
+</script>
 
 </body>
 </html>

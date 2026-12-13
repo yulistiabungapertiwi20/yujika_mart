@@ -2532,3 +2532,254 @@ body {
         padding: 7px 9px;
     }
 }
+
+/* =========================================
+   STRUK PENJUALAN - UKURAN THERMAL 80 MM
+========================================= */
+
+/* Tampilan struk di layar */
+.kasir-receipt-card {
+    width: 100%;
+    max-width: 380px;
+    margin: 25px auto;
+    padding: 22px 18px;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    font-family: Arial, sans-serif;
+}
+
+.kasir-receipt-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.kasir-receipt-logo {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.kasir-receipt-header h2 {
+    font-size: 20px;
+    margin: 5px 0;
+    font-weight: 800;
+    color: #174d36;
+}
+
+.kasir-receipt-header p {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 5px 0;
+}
+
+.kasir-receipt-header span {
+    font-size: 11px;
+    color: #666666;
+}
+
+.kasir-receipt-divider {
+    border-top: 1px dashed #999999;
+    margin: 13px 0;
+}
+
+.kasir-receipt-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.kasir-receipt-info div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.kasir-receipt-info span {
+    color: #555555;
+}
+
+.kasir-receipt-info strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.kasir-receipt-items h3,
+.kasir-receipt-payment h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #222222;
+}
+
+.kasir-receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.kasir-receipt-table th,
+.kasir-receipt-table td {
+    padding: 6px 3px;
+    border-bottom: 1px dashed #cccccc;
+    color: #222222;
+    text-align: right;
+}
+
+.kasir-receipt-table th:first-child,
+.kasir-receipt-table td:first-child {
+    text-align: left;
+}
+
+.kasir-receipt-table th {
+    font-weight: bold;
+}
+
+.kasir-receipt-payment-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 11px;
+}
+
+.kasir-receipt-payment-row strong {
+    text-align: right;
+}
+
+.kasir-receipt-grand-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    margin: 10px 0;
+    border-top: 1px dashed #999999;
+    border-bottom: 1px dashed #999999;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.kasir-receipt-grand-total strong {
+    text-align: right;
+}
+
+.kasir-receipt-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+.kasir-receipt-footer strong {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.kasir-receipt-footer p {
+    margin: 5px 0;
+    color: #555555;
+}
+
+.kasir-receipt-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+
+/* =========================================
+   PENGATURAN CETAK STRUK
+========================================= */
+
+@media print {
+
+    @page {
+        size: 80mm auto;
+        margin: 3mm;
+    }
+
+    html,
+    body {
+        width: 80mm !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .kasir-receipt-card,
+    .kasir-receipt-card * {
+        visibility: visible !important;
+    }
+
+    .kasir-receipt-page {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 80mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .kasir-receipt-page-heading,
+    .kasir-receipt-actions {
+        display: none !important;
+    }
+
+    .kasir-receipt-card {
+        width: 74mm !important;
+        max-width: 74mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+        font-family: Arial, sans-serif !important;
+    }
+
+    .kasir-receipt-header h2 {
+        color: #000000 !important;
+    }
+
+    .kasir-receipt-table {
+        width: 100% !important;
+        font-size: 9px !important;
+    }
+
+    .kasir-receipt-table th,
+    .kasir-receipt-table td {
+        padding: 4px 2px !important;
+        color: #000000 !important;
+    }
+
+    .kasir-receipt-info div,
+    .kasir-receipt-payment-row {
+        font-size: 10px !important;
+    }
+
+    .kasir-receipt-grand-total {
+        font-size: 11px !important;
+        color: #000000 !important;
+    }
+
+    .kasir-receipt-divider {
+        border-top: 1px dashed #000000 !important;
+    }
+
+    .kasir-table-wrapper {
+        overflow: visible !important;
+    }
+
+    .kasir-receipt-card,
+    .kasir-receipt-card * {
+        break-inside: avoid;
+    }
+}
