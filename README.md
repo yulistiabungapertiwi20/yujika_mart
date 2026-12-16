@@ -24,9 +24,9 @@
 
 | No. | Nama Anggota | NIM | Peran |
 |---|---|---|---|
-| 1. | Yulistia Bunga Peri=tiwi | 2024220013| Project Coordinator |
+| 1. | Yulistia Bunga Pertiwi | 2024220013| Project Coordinator |
 | 2. | Jechika Anatasya| 2024220002 | Backend / Database |
-| 3. | Nuri Julia Batavia | 202422001| Frontend / UI |
+| 3. | Nuri Julia Batavia | 2024220001| Frontend / UI |
 
 ## 2. Deskripsi Aplikasi
 
@@ -138,13 +138,13 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi pada komputer lokal.
 Buka terminal atau Command Prompt, kemudian jalankan:
 
 ```bash
-git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
+git clone https://github.com/yulisiabungapertiwi20/yujika_mart.git
 ```
 
 Masuk ke folder proyek:
 
 ```bash
-cd NAMA-REPOSITORY
+cd yujika_mart
 ```
 
 ### Langkah 2 – Install Dependensi
@@ -175,8 +175,8 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=yujika_mart
-DB_USERNAME=ISI_USERNAME_DATABASE
-DB_PASSWORD=ISI_PASSWORD_DATABASE
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
 Sesuaikan username dan password database dengan konfigurasi MySQL pada komputer masing-masing.
